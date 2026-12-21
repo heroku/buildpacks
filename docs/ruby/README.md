@@ -66,15 +66,15 @@ Buildpacks:
   ID                         NAME                        VERSION        HOMEPAGE
   heroku/deb-packages        Heroku .deb Packages        1.0.3          https://github.com/heroku/buildpacks-deb-packages
   heroku/dotnet              Heroku .NET                 1.3.1          https://github.com/heroku/buildpacks-dotnet
-  heroku/go                  Heroku Go                   4.1.4          https://github.com/heroku/buildpacks-go
+  heroku/go                  Heroku Go                   4.2.0          https://github.com/heroku/buildpacks-go
   heroku/gradle              Heroku Gradle               7.0.19         https://github.com/heroku/buildpacks-jvm
   heroku/java                Heroku Java                 7.0.19         https://github.com/heroku/buildpacks-jvm
   heroku/jvm                 Heroku OpenJDK              7.0.19         https://github.com/heroku/buildpacks-jvm
   heroku/maven               Heroku Maven                7.0.19         https://github.com/heroku/buildpacks-jvm
-  heroku/nodejs              Heroku Node.js              5.9.4          https://github.com/heroku/buildpacks-nodejs
-  heroku/php                 Heroku PHP                  1.8.1          https://github.com/heroku/buildpacks-php
+  heroku/nodejs              Heroku Node.js              5.9.5          https://github.com/heroku/buildpacks-nodejs
+  heroku/php                 Heroku PHP                  1.9.0          https://github.com/heroku/buildpacks-php
   heroku/procfile            Heroku Procfile             4.2.5          https://github.com/heroku/buildpacks-procfile
-  heroku/python              Heroku Python               7.1.2          https://github.com/heroku/buildpacks-python
+  heroku/python              Heroku Python               7.1.3          https://github.com/heroku/buildpacks-python
   heroku/ruby                Heroku Ruby                 13.0.1         https://github.com/heroku/buildpacks-ruby
   heroku/sbt                 Heroku sbt                  7.0.19         https://github.com/heroku/buildpacks-jvm
   heroku/scala               Heroku Scala                7.0.19         https://github.com/heroku/buildpacks-jvm
@@ -154,19 +154,19 @@ Skipping buildpack layer analysis
 ## Heroku Ruby Buildpack
 
 - Ruby version `4.0.10` from `Gemfile.lock`
-  - Installing ... (0.8s)
+  - Installing .... (1.0s)
 - Bundler version `4.0.23` from `Gemfile.lock`
-  - Running `gem install bundler --version 4.0.23 --install-dir /layers/heroku_ruby/bundler --bindir /layers/heroku_ruby/bundler/bin --force --no-document --env-shebang` ... (0.2s)
+  - Running `gem install bundler --version 4.0.23 --install-dir /layers/heroku_ruby/bundler --bindir /layers/heroku_ruby/bundler/bin --force --no-document --env-shebang` ... (0.4s)
 - Bundle install gems
   - Running `BUNDLE_FROZEN="1" BUNDLE_GEMFILE="/workspace/Gemfile" BUNDLE_WITHOUT="development:test" bundle install`
 
       Fetching gem metadata from https://rubygems.org/.........
       Fetching rake 13.4.2
       Installing rake 13.4.2
-      Fetching connection_pool 3.0.3
-      Fetching base64 0.3.0
       Fetching bigdecimal 4.1.3
       Fetching concurrent-ruby 1.3.8
+      Fetching connection_pool 3.0.3
+      Fetching base64 0.3.0
       Fetching drb 2.2.3
       Fetching i18n 1.15.2
       Fetching json 3.2.0
@@ -183,8 +183,8 @@ Skipping buildpack layer analysis
       Fetching erubi 1.13.1
       Fetching racc 1.8.1
       Fetching nokogiri 1.19.7 (x86_64-linux-gnu)
-      Fetching rails-dom-testing 2.3.0
       Installing racc 1.8.1 with native extensions
+      Fetching rails-dom-testing 2.3.0
       Fetching crass 1.0.8
       Fetching loofah 2.25.3
       Fetching rails-html-sanitizer 1.7.2
@@ -253,8 +253,8 @@ Skipping buildpack layer analysis
       Installing drb 2.2.3
       Installing i18n 1.15.2
       Installing logger 1.7.0
-      Installing concurrent-ruby 1.3.8
       Installing minitest 6.1.0
+      Installing concurrent-ruby 1.3.8
       Installing securerandom 0.4.1
       Installing tzinfo 2.0.6
       Installing uri 1.1.2
@@ -262,8 +262,8 @@ Skipping buildpack layer analysis
       Installing builder 3.3.0
       Installing erubi 1.13.1
       Installing prism 2.1.0 (x86_64-linux-gnu)
-      Installing rails-dom-testing 2.3.0
       Installing nokogiri 1.19.7 (x86_64-linux-gnu)
+      Installing rails-dom-testing 2.3.0
       Installing crass 1.0.8
       Installing loofah 2.25.3
       Installing rails-html-sanitizer 1.7.2
@@ -276,8 +276,8 @@ Skipping buildpack layer analysis
       Installing prettyprint 0.2.1
       Installing pp 0.6.4
       Installing tsort 0.2.0
-      Installing rdoc 8.1.0
       Installing reline 0.7.0
+      Installing rdoc 8.1.0
       Installing irb 1.19.0
       Installing rackup 2.3.1
       Installing thor 1.5.0
@@ -319,14 +319,14 @@ Skipping buildpack layer analysis
       Gems in the groups 'development' and 'test' were not installed.
       Use `bundle info [gemname]` to see where a bundled gem is installed.
 
-  - Done (17.6s)
+  - Done (20.8s)
   - Running `bundle clean --force` ... (0.1s)
 - Default process detection
   - Running `bundle list` ... (0.1s)
   - Detected rails app (`rails` gem found)
 - Rake assets install
   - Detected rake (`rake` gem found, `Rakefile` found at `/workspace/Rakefile`)
-  - Running `rake -P --trace` ... (0.9s)
+  - Running `rake -P --trace` .... (1.1s)
   - Compiling assets with cache (detected `rake assets:precompile` and `rake assets:clean` via `rake -P`)
   - Creating cache for /workspace/public/assets
   - Creating cache for /workspace/tmp/cache/assets
@@ -357,7 +357,7 @@ Skipping buildpack layer analysis
   - Done (0.6s)
   - Storing cache for /workspace/public/assets
   - Storing cache for (empty) /workspace/tmp/cache/assets
-- Done (finished in 20.7s)
+- Done (finished in 24.4s)
 
 ## Procfile Buildpack
 
@@ -383,7 +383,7 @@ Adding label 'io.buildpacks.project.metadata'
 Adding label 'io.buildpacks.exec-env'
 Setting default process type 'web'
 Saving my-image-name...
-*** Images (07bc7a97421e):
+*** Images (0e42974b05fc):
       my-image-name
 Adding cache layer 'heroku/ruby:binruby'
 Adding cache layer 'heroku/ruby:bundler'
@@ -401,7 +401,7 @@ Verify that you see “Successfully built image my-image-name” at the end of t
 
 ```
 $ docker image ls --format "table {{.ID}}\t{{.Repository}}\t{{.Tag}}" | grep my-image-name
-07bc7a97421e   my-image-name                                latest
+0e42974b05fc   my-image-name                                latest
 ```
 <!-- STOP. This document is autogenerated. Do not manually modify. See the top of the doc for more details. -->
 ## What does `pack build` do?
@@ -606,7 +606,7 @@ $ pack build my-image-name --path .
 ===> ANALYZING
 Image with name "my-image-name" not found
 ===> DETECTING
-heroku/nodejs   5.9.4
+heroku/nodejs   5.9.5
 heroku/ruby     13.0.1
 heroku/procfile 4.2.5
 ===> RESTORING
@@ -617,25 +617,25 @@ Skipping buildpack layer analysis
 
 - Checking Node.js version
   - Node.js version not specified, using `26.x`
-  - Resolved Node.js version: `26.15.0`
+  - Resolved Node.js version: `26.15.1`
 - Installing Node.js distribution
-  - GET https://nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-x64.tar.gz ... (0.1s)
+  - GET https://nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-x64.tar.gz ... (0.1s)
   - Validating ... (< 0.1s)
-  - Extracting ... (0.7s)
+  - Extracting ... (0.8s)
   - Verifying checksum
-  - Extracting Node.js `26.15.0 (linux-amd64)`
-  - Installing Node.js `26.15.0 (linux-amd64)` ... (< 0.1s)
+  - Extracting Node.js `26.15.1 (linux-amd64)`
+  - Installing Node.js `26.15.1 (linux-amd64)` ... (< 0.1s)
 - Determining npm package information
   - No npm version requested
   - Using bundled npm version `11.21.3`
-- Done (finished in 1.0s)
+- Done (finished in 1.2s)
 
 ## Heroku Ruby Buildpack
 
 - Ruby version `4.0.10` from `Gemfile.lock`
-  - Installing ... (0.9s)
+  - Installing .... (1.0s)
 - Bundler version `4.0.23` from `Gemfile.lock`
-  - Running `gem install bundler --version 4.0.23 --install-dir /layers/heroku_ruby/bundler --bindir /layers/heroku_ruby/bundler/bin --force --no-document --env-shebang` ... (0.3s)
+  - Running `gem install bundler --version 4.0.23 --install-dir /layers/heroku_ruby/bundler --bindir /layers/heroku_ruby/bundler/bin --force --no-document --env-shebang` ... (0.4s)
 - Bundle install gems
   - Running `BUNDLE_FROZEN="1" BUNDLE_GEMFILE="/workspace/Gemfile" BUNDLE_WITHOUT="development:test" bundle install`
 
@@ -651,9 +651,9 @@ Skipping buildpack layer analysis
       Fetching json 3.2.0
       Fetching logger 1.7.0
       Fetching prism 2.1.0 (x86_64-linux-gnu)
-      Fetching minitest 6.1.0
       Installing bigdecimal 4.1.3 with native extensions
       Installing json 3.2.0 with native extensions
+      Fetching minitest 6.1.0
       Fetching securerandom 0.4.1
       Fetching tzinfo 2.0.6
       Fetching uri 1.1.2
@@ -662,8 +662,8 @@ Skipping buildpack layer analysis
       Fetching erubi 1.13.1
       Fetching racc 1.8.1
       Fetching nokogiri 1.19.7 (x86_64-linux-gnu)
-      Installing racc 1.8.1 with native extensions
       Fetching rails-dom-testing 2.3.0
+      Installing racc 1.8.1 with native extensions
       Fetching crass 1.0.8
       Fetching loofah 2.25.3
       Fetching rails-html-sanitizer 1.7.2
@@ -732,17 +732,17 @@ Skipping buildpack layer analysis
       Installing drb 2.2.3
       Installing i18n 1.15.2
       Installing logger 1.7.0
-      Installing minitest 6.1.0
       Installing concurrent-ruby 1.3.8
+      Installing minitest 6.1.0
       Installing securerandom 0.4.1
       Installing tzinfo 2.0.6
       Installing uri 1.1.2
       Installing activesupport 8.1.4.1
       Installing builder 3.3.0
-      Installing erubi 1.13.1
       Installing prism 2.1.0 (x86_64-linux-gnu)
-      Installing nokogiri 1.19.7 (x86_64-linux-gnu)
+      Installing erubi 1.13.1
       Installing rails-dom-testing 2.3.0
+      Installing nokogiri 1.19.7 (x86_64-linux-gnu)
       Installing crass 1.0.8
       Installing loofah 2.25.3
       Installing rails-html-sanitizer 1.7.2
@@ -789,23 +789,23 @@ Skipping buildpack layer analysis
       Installing rb-fsevent 0.11.2
       Installing rb-inotify 0.11.1
       Installing listen 3.10.1
-      Installing pg 1.7.0 (x86_64-linux)
       Installing propshaft 1.3.2
       Installing rack-timeout 0.7.0
+      Installing pg 1.7.0 (x86_64-linux)
       Installing rails 8.1.4.1
       Installing sdoc 2.6.5
       Bundle complete! 10 Gemfile dependencies, 77 gems now installed.
       Gems in the groups 'development' and 'test' were not installed.
       Use `bundle info [gemname]` to see where a bundled gem is installed.
 
-  - Done (17.4s)
-  - Running `bundle clean --force` ... (0.1s)
+  - Done (20.6s)
+  - Running `bundle clean --force` ... (0.2s)
 - Default process detection
   - Running `bundle list` ... (0.1s)
   - Detected rails app (`rails` gem found)
 - Rake assets install
   - Detected rake (`rake` gem found, `Rakefile` found at `/workspace/Rakefile`)
-  - Running `rake -P --trace` ... (0.9s)
+  - Running `rake -P --trace` .... (1.1s)
   - Compiling assets with cache (detected `rake assets:precompile` and `rake assets:clean` via `rake -P`)
   - Creating cache for /workspace/public/assets
   - Creating cache for /workspace/tmp/cache/assets
@@ -833,10 +833,10 @@ Skipping buildpack layer analysis
       Writing rails-ujs-20eaf715.js
       Writing rails-ujs.esm-e925103b.js
 
-  - Done (0.5s)
+  - Done (0.7s)
   - Storing cache for /workspace/public/assets
   - Storing cache for (empty) /workspace/tmp/cache/assets
-- Done (finished in 20.5s)
+- Done (finished in 24.4s)
 
 ## Procfile Buildpack
 
@@ -866,7 +866,7 @@ Adding label 'io.buildpacks.project.metadata'
 Adding label 'io.buildpacks.exec-env'
 Setting default process type 'web'
 Saving my-image-name...
-*** Images (e12dfef52ff1):
+*** Images (4463420350b7):
       my-image-name
 Adding cache layer 'heroku/nodejs:dist'
 Adding cache layer 'heroku/ruby:binruby'

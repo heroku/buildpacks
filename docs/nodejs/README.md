@@ -66,15 +66,15 @@ Buildpacks:
   ID                         NAME                        VERSION        HOMEPAGE
   heroku/deb-packages        Heroku .deb Packages        1.0.3          https://github.com/heroku/buildpacks-deb-packages
   heroku/dotnet              Heroku .NET                 1.3.1          https://github.com/heroku/buildpacks-dotnet
-  heroku/go                  Heroku Go                   4.1.4          https://github.com/heroku/buildpacks-go
+  heroku/go                  Heroku Go                   4.2.0          https://github.com/heroku/buildpacks-go
   heroku/gradle              Heroku Gradle               7.0.19         https://github.com/heroku/buildpacks-jvm
   heroku/java                Heroku Java                 7.0.19         https://github.com/heroku/buildpacks-jvm
   heroku/jvm                 Heroku OpenJDK              7.0.19         https://github.com/heroku/buildpacks-jvm
   heroku/maven               Heroku Maven                7.0.19         https://github.com/heroku/buildpacks-jvm
-  heroku/nodejs              Heroku Node.js              5.9.4          https://github.com/heroku/buildpacks-nodejs
-  heroku/php                 Heroku PHP                  1.8.1          https://github.com/heroku/buildpacks-php
+  heroku/nodejs              Heroku Node.js              5.9.5          https://github.com/heroku/buildpacks-nodejs
+  heroku/php                 Heroku PHP                  1.9.0          https://github.com/heroku/buildpacks-php
   heroku/procfile            Heroku Procfile             4.2.5          https://github.com/heroku/buildpacks-procfile
-  heroku/python              Heroku Python               7.1.2          https://github.com/heroku/buildpacks-python
+  heroku/python              Heroku Python               7.1.3          https://github.com/heroku/buildpacks-python
   heroku/ruby                Heroku Ruby                 13.0.1         https://github.com/heroku/buildpacks-ruby
   heroku/sbt                 Heroku sbt                  7.0.19         https://github.com/heroku/buildpacks-jvm
   heroku/scala               Heroku Scala                7.0.19         https://github.com/heroku/buildpacks-jvm
@@ -138,7 +138,7 @@ $ pack build my-image-name --path .
 Image with name "my-image-name" not found
 ===> DETECTING
 2 of 3 buildpacks participating
-heroku/nodejs   5.9.4
+heroku/nodejs   5.9.5
 heroku/procfile 4.2.5
 ===> RESTORING
 Skipping buildpack layer analysis
@@ -148,17 +148,17 @@ Skipping buildpack layer analysis
 
 - Checking Node.js version
   - Detected Node.js version range: `22.x || 24.x || 26.x`
-  - Resolved Node.js version: `26.15.0`
+  - Resolved Node.js version: `26.15.1`
 - Installing Node.js distribution
-  - GET https://nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-x64.tar.gz ... (0.2s)
+  - GET https://nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-x64.tar.gz ... (0.1s)
   - Validating ... (< 0.1s)
-  - Extracting ... (0.7s)
+  - Extracting ... (0.8s)
   - Verifying checksum
-  - Extracting Node.js `26.15.0 (linux-amd64)`
-  - Installing Node.js `26.15.0 (linux-amd64)` ... (< 0.1s)
+  - Extracting Node.js `26.15.1 (linux-amd64)`
+  - Installing Node.js `26.15.1 (linux-amd64)` ... (< 0.1s)
 - Determining npm package information
   - Found `engines.npm` version `12.x` declared in `package.json`
-  - GET https://registry.npmjs.org/npm .... (1.2s)
+  - GET https://registry.npmjs.org/npm .... (1.0s)
   - Resolved npm version `12.x` to `12.2.3`
 - Installing npm
   - GET https://registry.npmjs.org/npm/-/npm-12.2.3.tgz ... (< 0.1s)
@@ -173,28 +173,28 @@ Skipping buildpack layer analysis
 
       npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
-      added 342 packages in 2s
+      added 342 packages in 3s
       npm warn install-scripts 2 packages had install scripts blocked because they are not covered by allowScripts:
       npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
       npm warn install-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
       npm warn install-scripts
       npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
 
-  - Done (2.2s)
+  - Done (2.6s)
 - Running scripts
   - No build scripts found
 - Pruning dev dependencies
   - Running `npm prune "--omit=dev" "--include=prod"`
 
 
-      removed 276 packages in 440ms
+      removed 276 packages in 527ms
 
   - Done (0.5s)
 - Configuring default processes
   - Skipping default web process (Procfile detected)
 - Removing non-deterministic build artifacts before export
   - Nothing to cleanup
-- Done (finished in 5.7s)
+- Done (finished in 6.1s)
 
 ## Procfile Buildpack
 
@@ -219,7 +219,7 @@ Adding label 'io.buildpacks.project.metadata'
 Adding label 'io.buildpacks.exec-env'
 Setting default process type 'web'
 Saving my-image-name...
-*** Images (9d91837fa714):
+*** Images (f2e04a10e88c):
       my-image-name
 Adding cache layer 'heroku/nodejs:dist'
 Adding cache layer 'heroku/nodejs:npm_cache'
@@ -236,7 +236,7 @@ Verify that you see “Successfully built image my-image-name” at the end of t
 
 ```
 $ docker image ls --format "table {{.ID}}\t{{.Repository}}\t{{.Tag}}" | grep my-image-name
-9d91837fa714   my-image-name                                latest
+f2e04a10e88c   my-image-name                                latest
 ```
 <!-- STOP. This document is autogenerated. Do not manually modify. See the top of the doc for more details. -->
 ## What does `pack build` do?
@@ -250,7 +250,7 @@ When you run `pack build` with a builder, each buildpack runs a detection script
 ```
 ===> DETECTING
 2 of 3 buildpacks participating
-heroku/nodejs   5.9.4
+heroku/nodejs   5.9.5
 heroku/procfile 4.2.5
 ===> RESTORING
 Skipping buildpack layer analysis
