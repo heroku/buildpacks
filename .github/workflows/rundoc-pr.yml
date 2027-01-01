@@ -31,7 +31,7 @@ jobs:
         with:
           ruby-version: "4.0"
           bundler-cache: true # do run 'bundle install' and cache
-      - uses: buildpacks/github-actions/setup-pack@0f33674a6e9aaddbdce74e58983bc1812871453e # v6.2.4
+      - uses: buildpacks/github-actions/setup-pack@3d42c111a89b2059e8983a62f5c8203d02fe172e # v6.3.0
 
       - name: Run rundoc for all languages
         run: |
@@ -45,7 +45,7 @@ jobs:
         continue-on-error: true
       - name: Create Pull Request
         id: pr
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           token: ${{ steps.generate-token.outputs.token }}
           branch: rundoc-update

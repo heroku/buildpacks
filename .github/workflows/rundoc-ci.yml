@@ -29,7 +29,7 @@ jobs:
         with:
           ruby-version: "4.0"
           bundler-cache: true # do run 'bundle install' and cache
-      - uses: buildpacks/github-actions/setup-pack@0f33674a6e9aaddbdce74e58983bc1812871453e # v6.2.4
+      - uses: buildpacks/github-actions/setup-pack@3d42c111a89b2059e8983a62f5c8203d02fe172e # v6.3.0
 
       # [CONFIG] add different languages set up here
       - run: |
